@@ -1,0 +1,1 @@
+{ "name": "malayalam-alphabet", "version": "1.0.0", "private": true, "description": "Malayalam alphabet learning app with signs, writing pad and quiz", "scripts": { "test": "node --test" }, "author": "Faijas Thacharakkal", "license": "MIT" }

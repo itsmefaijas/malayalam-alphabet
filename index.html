@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Malayalam Alphabet — learn letters, signs and chillu with a quiz</title>
+<meta name="description" content="Learn the Malayalam alphabet (മലയാളം അക്ഷരമാല): 15 vowels, 36 consonants, chillu letters and vowel signs, with example words, sound, a writing pad and a quiz. Great for children and adult learners.">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="top"><h1>Malayalam Alphabet</h1><p class="ml">മലയാളം അക്ഷരമാല</p></header>
+<main>
+<section class="card">
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="letters" aria-selected="true" type="button">Letters</button>
+    <button role="tab" data-tab="signs" aria-selected="false" type="button">Vowel signs</button>
+    <button role="tab" data-tab="write" aria-selected="false" type="button">Write</button>
+    <button role="tab" data-tab="quiz" aria-selected="false" type="button">Quiz</button>
+  </div>
+  <div data-panel="letters">
+    <div class="detail" id="detail" aria-live="polite"></div>
+    <h2>Vowels <span class="ml">സ്വരങ്ങൾ</span></h2><div class="grid ml" id="gVowels"></div>
+    <h2>Consonants <span class="ml">വ്യഞ്ജനങ്ങൾ</span></h2><div class="grid ml" id="gConsonants"></div>
+    <h2>Chillu <span class="ml">ചില്ലക്ഷരങ്ങൾ</span></h2><div class="grid ml" id="gChillu"></div>
+  </div>
+  <div data-panel="signs" hidden>
+    <label class="field">Consonant<select id="cons" class="ml"></select></label>
+    <div class="grid ml" id="signRow"></div>
+    <p class="note">Each vowel sign is added to the consonant. The last one, ് (virama), removes the vowel.</p>
+  </div>
+  <div data-panel="write" hidden>
+    <div class="row"><label class="field">Letter<select id="wLetter" class="ml"></select></label><button id="wClear" type="button">Clear</button><button id="wNext" type="button">Next letter</button></div>
+    <div class="pad"><span class="ml" id="ghost"></span><canvas id="pad" width="600" height="600" aria-label="Writing pad"></canvas></div>
+    <p class="note">Trace over the grey letter with your finger, mouse or pen.</p>
+  </div>
+  <div data-panel="quiz" hidden>
+    <div class="row"><label class="field">Letters<select id="qPool"><option value="Vowels">Vowels</option><option value="Consonants">Consonants</option><option value="all">All</option></select></label><label class="field">Question<select id="qKind"><option value="rom">Letter → sound</option><option value="letter">Sound → letter</option></select></label><span class="note" id="qScore"></span></div>
+    <div id="qprompt" class="ml"></div>
+    <div class="opts ml" id="qopts"></div>
+    <p class="note" id="qmsg" aria-live="polite"></p>
+  </div>
+</section>
+</main>
+<footer class="note">Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/malayalam-alphabet">Source on GitHub</a> · MIT</footer>
+<script src="alphabet.js"></script><script src="app.js"></script>
+</body></html>
