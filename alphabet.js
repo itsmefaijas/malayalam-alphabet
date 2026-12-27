@@ -36,5 +36,33 @@
     var opts = shuffle([answer].concat(others), r);
     return { prompt: kind === 'rom' ? answer.ch : answer.rom, answer: kind === 'rom' ? answer.rom : answer.ch, options: opts.map(function (o) { return kind === 'rom' ? o.rom : o.ch; }), item: answer };
   }
-  return { VOWELS: VOWELS, CONSONANTS: CONSONANTS, CHILLU: CHILLU, SIGNS: SIGNS, ALL: ALL, signRow: signRow, rng: rng, shuffle: shuffle, question: question };
+  /* Common conjunct letters (കൂട്ടക്ഷരങ്ങൾ) with a word that uses each. */
+  var CONJUNCTS = [['ക്ക', 'kka', 'ചക്ക', 'jackfruit'], ['ങ്ങ', 'nga', 'മാങ്ങ', 'mango'], ['ച്ച', 'chcha', 'പച്ച', 'green'], ['ഞ്ഞ', 'nja', 'മഞ്ഞ', 'yellow'], ['ട്ട', 'TTa', 'പട്ടം', 'kite'],
+    ['ണ്ണ', 'NNa', 'കണ്ണ്', 'eye'], ['ത്ത', 'ththa', 'തത്ത', 'parrot'], ['ന്ന', 'nna', 'പിന്നെ', 'then'], ['പ്പ', 'ppa', 'അപ്പം', 'appam'], ['മ്മ', 'mma', 'അമ്മ', 'mother'],
+    ['ല്ല', 'lla', 'ഇല്ല', 'no'], ['ള്ള', 'LLa', 'വെള്ളം', 'water'], ['റ്റ', 'tta', 'കാറ്റ്', 'wind'], ['ന്റ', 'nta', 'എന്റെ', 'my'], ['ണ്ട', 'nda', 'വണ്ടി', 'vehicle'],
+    ['ന്ത', 'ntha', 'ചിന്ത', 'thought'], ['ന്ദ', 'ndha', 'നന്ദി', 'thanks'], ['മ്പ', 'mba', 'ഉറുമ്പ്', 'ant'], ['ഞ്ച', 'ncha', 'അഞ്ച്', 'five'], ['ക്ഷ', 'ksha', 'നക്ഷത്രം', 'star'],
+    ['സ്ത', 'stha', 'പുസ്തകം', 'book'], ['ശ്ര', 'shra', 'ശ്രമം', 'effort'], ['ത്ര', 'thra', 'യാത്ര', 'journey'], ['ക്ര', 'kra', 'ക്രിക്കറ്റ്', 'cricket']].map(function (r) { return { ch: r[0], rom: r[1], word: r[2], mean: r[3], group: 'Conjuncts' }; });
+  /* Picture words for first reading. */
+  var WORDS = [['ആന', '🐘', 'elephant'], ['പൂച്ച', '🐈', 'cat'], ['നായ', '🐕', 'dog'], ['പശു', '🐄', 'cow'], ['കിളി', '🐦', 'bird'], ['മീൻ', '🐟', 'fish'], ['മരം', '🌳', 'tree'], ['പൂവ്', '🌸', 'flower'],
+    ['മഴ', '🌧️', 'rain'], ['സൂര്യൻ', '☀️', 'sun'], ['ചന്ദ്രൻ', '🌙', 'moon'], ['വീട്', '🏠', 'house'], ['കാർ', '🚗', 'car'], ['പാൽ', '🥛', 'milk'], ['മുട്ട', '🥚', 'egg'], ['പഴം', '🍌', 'banana'],
+    ['ആപ്പിൾ', '🍎', 'apple'], ['കണ്ണ്', '👁️', 'eye'], ['കൈ', '✋', 'hand'], ['പുസ്തകം', '📖', 'book'], ['തത്ത', '🦜', 'parrot'], ['ഒട്ടകം', '🐫', 'camel'], ['കപ്പൽ', '🚢', 'ship'], ['നക്ഷത്രം', '⭐', 'star']].map(function (r) { return { word: r[0], pic: r[1], mean: r[2] }; });
+  var NUMBERS = [['൧', 'ഒന്ന്', 'onnu'], ['൨', 'രണ്ട്', 'randu'], ['൩', 'മൂന്ന്', 'moonnu'], ['൪', 'നാല്', 'naalu'], ['൫', 'അഞ്ച്', 'anchu'], ['൬', 'ആറ്', 'aaru'], ['൭', 'ഏഴ്', 'ezhu'], ['൮', 'എട്ട്', 'ettu'], ['൯', 'ഒൻപത്', 'onpathu'], ['൧൦', 'പത്ത്', 'paththu']].map(function (r, i) { return { digit: r[0], n: i + 1, word: r[1], rom: r[2] }; });
+  function graphemes(s) { s = String(s || ''); if (typeof Intl !== 'undefined' && Intl.Segmenter) return Array.from(new Intl.Segmenter('ml', { granularity: 'grapheme' }).segment(s), function (x) { return x.segment; }); return Array.from(s); }
+  var SIGN_NAMES = { 'ാ': 'aa sign', 'ി': 'i sign', 'ീ': 'ee sign', 'ു': 'u sign', 'ൂ': 'oo sign', 'ൃ': 'ru sign', 'െ': 'e sign', 'േ': 'ae sign', 'ൈ': 'ai sign', 'ൊ': 'o sign', 'ോ': 'oa sign', 'ൌ': 'au sign', 'ൗ': 'au sign', 'ം': 'anusvaram (m)', 'ഃ': 'visargam (h)', '്': 'virama (no vowel)' };
+  /** Break a word into its letters, and each letter into consonants and signs, for reading practice. */
+  function breakdown(word) {
+    return graphemes(word).map(function (g) {
+      var parts = Array.from(g), cons = [], signs = [];
+      parts.forEach(function (c, i) { if (SIGN_NAMES[c]) { if (!(c === '്' && i < parts.length - 1)) signs.push({ ch: c, name: SIGN_NAMES[c] }); } else cons.push(c); });
+      var known = ALL.concat(CONJUNCTS).filter(function (x) { return x.ch === g; })[0];
+      var cj = cons.length > 1 ? CONJUNCTS.filter(function (x) { return g.indexOf(x.ch) === 0; })[0] : null;
+      return { text: g, letters: cons, signs: signs, rom: known ? known.rom : null, conjunct: cons.length > 1 ? (cj ? cj.ch : cons.join('്')) : null };
+    });
+  }
+  /** Picture-word quiz: show a picture, pick its word (or the other way round). */
+  function wordQuestion(r, reverse) {
+    var answer = WORDS[Math.floor(r() * WORDS.length)], others = shuffle(WORDS.filter(function (w) { return w.word !== answer.word; }), r).slice(0, 3), opts = shuffle([answer].concat(others), r);
+    return { prompt: reverse ? answer.word : answer.pic, answer: reverse ? answer.pic : answer.word, options: opts.map(function (o) { return reverse ? o.pic : o.word; }), item: { ch: answer.word, rom: answer.mean, word: answer.word, mean: answer.mean } };
+  }
+  return { CONJUNCTS: CONJUNCTS, WORDS: WORDS, NUMBERS: NUMBERS, graphemes: graphemes, breakdown: breakdown, wordQuestion: wordQuestion, VOWELS: VOWELS, CONSONANTS: CONSONANTS, CHILLU: CHILLU, SIGNS: SIGNS, ALL: ALL, signRow: signRow, rng: rng, shuffle: shuffle, question: question };
 });

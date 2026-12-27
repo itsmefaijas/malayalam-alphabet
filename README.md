@@ -11,6 +11,11 @@ Learn to read and write Malayalam (മലയാളം അക്ഷരമാല):
 - Vowel-sign table for any consonant (ക കാ കി കീ … ക്)
 - Writing pad that traces over a large grey letter (finger, mouse or pen)
 - Quiz: letter → sound or sound → letter, with streaks and best score saved
+- 24 common joined letters (കൂട്ടക്ഷരങ്ങൾ) such as ക്ക, ന്റ, ക്ഷ, each with a word
+- Read words: 24 picture words; tap one to see it split into letters and signs (പൂ = പ + ൂ)
+- Malayalam numbers ൧–൧൦ with their words
+- Quiz on chillu, joined letters and picture words too; letters you get right are ticked on the chart
+- Writing pad: hide the guide letter, choose the pen size, and print a practice sheet to trace on paper
 
 ## Use the data
 
